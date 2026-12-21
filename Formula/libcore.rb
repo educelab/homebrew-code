@@ -6,6 +6,14 @@ class Libcore < Formula
   license "GPL-3.0-or-later"
   head "https://github.com/educelab/libcore.git", branch: "develop"
 
+  bottle do
+    root_url "https://ghcr.io/v2/educelab/code"
+    manifest_sha256 "7fe6a124ced3eb24688b444847c0338d16067e9ab3e8a6592043ff5c3cd7da37"
+    sha256 cellar: :any_skip_relocation, arm64_tahoe:   "9500cccfc334a10b130a3da9ffe7a41f411fb60c6850927ca5ec6f6b91fc3a0f"
+    sha256 cellar: :any_skip_relocation, arm64_sequoia: "78157c76e41b741b49394aaf6ace42ebc882b2d136ad196ddf9f800221818ade"
+    sha256 cellar: :any_skip_relocation, x86_64_linux:  "80c3fa291a2c44c958f0c243533d280263361543f13afd11a02f3dc16b42a207"
+  end
+
   depends_on "cmake" => [:build, :test]
 
   def install
