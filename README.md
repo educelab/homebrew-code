@@ -10,19 +10,26 @@ Or `brew tap educelab/code` and then `brew install <formula>`.
 
 ### Automatic (scheduled)
 
-`bump.yml` runs daily and opens a PR for any outdated formula. After the
-`brew test-bot` CI passes, a maintainer must manually add the **`pr-pull`**
-label to trigger bottle publishing and merge via `publish.yml`.
+`bump.yml` runs daily and opens a PR for any outdated formula.
 
 ### Manual
 
 To bump a formula outside the schedule, trigger the **Bump formulae**
 workflow from the Actions tab (optionally specifying one or more formula
-names), then label the resulting PR with **`pr-pull`** once CI is green.
+names).
 
-> **Note:** The `pr-pull` label must be applied by hand. Automatic labeling
-> was intentionally removed because it bypassed maintainer review by
-> triggering publish immediately after CI passed.
+### Publishing bottles
+
+Once a PR's `brew test-bot` CI is green, a maintainer runs the
+**brew pr-pull** workflow (`publish.yml`) to publish its bottles and merge it:
+
+```sh
+gh workflow run publish.yml -f pull_request=<number> -f head_sha=<sha>
+```
+
+or use **Run workflow** on the Actions tab. `head_sha` is optional; when
+given, the run fails if the PR has new commits since you reviewed it.
+The workflow is started by hand so every publish follows maintainer review.
 
 ## Documentation
 
